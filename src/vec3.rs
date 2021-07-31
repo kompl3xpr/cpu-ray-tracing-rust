@@ -74,15 +74,15 @@ impl Vec3 {
 }
 
 macro_rules! binop {
-    ($a: ident : $am: ident | $o: ident: $om: ident ( $x: ident, $y: ident )) => {
-        impl $o for Vec3 {
+    ($a: ident :: $am: ident , $o: ident:: $om: ident) => {
+        impl $o<Vec3> for Vec3 {
             type Output = Self;
 
             #[inline(always)]
-            fn $om($x, $y: Self) -> Self::Output {
-                let a = $x.0.$om($y.0);
-                let b = $x.1.$om($y.1);
-                let c = $x.2.$om($y.2);
+            fn $om(self, rhs: Self) -> Self::Output {
+                let a = self.0.$om(rhs.0);
+                let b = self.1.$om(rhs.1);
+                let c = self.2.$om(rhs.2);
                 Vec3(a, b, c)
             }
         }
@@ -96,9 +96,9 @@ macro_rules! binop {
     };
 }
 
-binop!(AddAssign: add_assign | Add: add(self, rhs));
-binop!(MulAssign: mul_assign | Mul: mul(self, rhs));
-binop!(SubAssign: sub_assign | Sub: sub(self, rhs));
+binop!(AddAssign::add_assign, Add::add);
+binop!(MulAssign::mul_assign, Mul::mul);
+binop!(SubAssign::sub_assign, Sub::sub);
 
 impl std::ops::MulAssign<f64> for Vec3 {
     #[inline(always)]
