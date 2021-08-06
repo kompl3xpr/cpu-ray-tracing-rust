@@ -8,16 +8,14 @@ mod world;
 
 use camera::*;
 use config::*;
+use image::{ImageFormat, RgbImage};
 use object::{
     hittable::Sphere,
     material::{Dielectric, Diffuse, Metal},
 };
-
+use rand::random;
 use util::*;
 use vec3::*;
-
-use image::{ImageFormat, RgbImage};
-use rand::random;
 use world::World;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
