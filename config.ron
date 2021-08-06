@@ -1,27 +1,36 @@
 (
     // 每個像素點的采樣次數，推薦：5-100
     sample_count: 15,
+
     // 光線散射計算的遞歸深度，推薦：10-100
     calc_depth: 30,
+
     // 圖像尺寸（寬度，高度）
     size: (1920, 1080),
+    
     // 儲存路徑
     save_path: "./images/test.jpg",
-    // 相機設置
-    camera: CameraConfig(
+
+    camera: CameraConfig( // 相機設置
         // 相機方位
         origin: (9.2, 0.2, 7.0),
+
         // 目標點
         dest: (10.0, 0.2, -1.0),
+
         // 視野，預設：15.0
         vfov: 15.0,
+
         // 向上的射線的方向向量，預設：(0.0, 1.0, 0.0)
         vup: (0.0, 1.0, 0.0),
+
         // 畫面拉伸，預設為 None，即與圖像寬高比一致。
         // 若 size: (1920, 1080), 則 None 等價於 Some(16.0, 9.0)
         aspect_ratio: None,
+
         // 光圈
         aperture: 0.2,
+
         // 焦距，預設為 None，即相機方位與目標點的距離
         // 若填入 Some(1.0), 則焦距為 1.0
         focus_dist: None,
