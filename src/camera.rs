@@ -1,6 +1,7 @@
 use std::f64::consts::PI;
 
 use crate::{
+    config::CameraConfig,
     ray::Ray,
     util::random_in_unit_disk,
     vec3::{Point3, Vec3},
@@ -50,72 +51,32 @@ impl Camera {
         }
     }
 
+    pub fn from_config(cfg: &CameraConfig) -> Self {
+        let origin = Point3::from_tuple(cfg.origin);
+        let dest = Point3::from_tuple(cfg.dest);
+        let vup = Vec3::from_tuple(cfg.vup);
+        let aspect_ratio = cfg.aspect_ratio.0 / cfg.aspect_ratio.1;
+        let focus_dist = match cfg.focus_dist {
+            Some(d) => d,
+            None => (dest - origin).len(),
+        };
+        Self::new(
+            origin,
+            dest,
+            cfg.vfov,
+            vup,
+            aspect_ratio,
+            cfg.aperture,
+            focus_dist,
+        )
+    }
+
     pub fn get_ray(&self, s: f64, t: f64) -> Ray {
         let rd = self.lens_radius * random_in_unit_disk();
         let offset = self.u * rd.0 + self.v * rd.1;
         Ray::new(
             self.origin + offset,
             self.ll_corner + s * self.horizontal + t * self.vertical - self.origin - offset,
-        )
-    }
-}
-
-pub struct CameraBuilder {
-    origin: Option<Point3>,
-    dest: Option<Point3>,
-    vfov: Option<f64>,
-    vup: Option<Vec3>,
-    aspect_ratio: Option<f64>,
-    aperture: f64,
-    focus_dist: Option<f64>,
-}
-
-impl CameraBuilder {
-    pub fn new() -> Self {
-        Self {
-            vfov: None,
-            origin: None,
-            dest: None,
-            vup: None,
-            aspect_ratio: None,
-            aperture: 0.0,
-            focus_dist: None,
-        }
-    }
-
-    pub fn with_view(mut self, origin: Point3, dest: Point3, vfov: f64) -> Self {
-        self.origin = Some(origin);
-        self.dest = Some(dest);
-        self.vfov = Some(vfov);
-        self
-    }
-
-    pub fn with_vup(mut self, vup: Vec3) -> Self {
-        self.vup = Some(vup);
-        self
-    }
-
-    pub fn with_aspect_ratio(mut self, aspect_ratio: f64) -> Self {
-        self.aspect_ratio = Some(aspect_ratio);
-        self
-    }
-
-    pub fn with_dof(mut self, aperture: f64, focus_dist: f64) -> Self {
-        self.aperture = aperture;
-        self.focus_dist = Some(focus_dist);
-        self
-    }
-
-    pub fn build(self) -> Camera {
-        let focus_dist = self.focus_dist.unwrap_or(1.0);
-        Camera::new(
-            self.origin.unwrap(),
-            self.dest.unwrap(),
-            self.vfov.unwrap(),
-            self.vup.unwrap(),
-            self.aspect_ratio.unwrap(),
-            self.aperture,
-            focus_dist,
         )
     }
 }

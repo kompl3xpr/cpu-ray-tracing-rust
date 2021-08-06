@@ -13,6 +13,11 @@ impl Vec3 {
         Self(a, b, c)
     }
 
+    #[inline(always)]
+    pub fn from_tuple((a, b, c): (f64, f64, f64)) -> Self {
+        Self(a, b, c)
+    }
+
     pub fn refract(self, normal: Self, etai_over_etat: f64) -> Self {
         let cos_theta = (-self).dot(normal).min(1.0);
         let r_out_perp = etai_over_etat * (self + cos_theta * normal);

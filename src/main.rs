@@ -20,30 +20,15 @@ use world::World;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let Config {
-        aspect_ratio,
         size: (width, height),
         sample_count,
         save_path,
         calc_depth,
+        camera,
     } = Config::new("./config.ron")?;
 
-    let aspect_ratio = match aspect_ratio {
-        Some(r) => r,
-        None => width as f64 / height as f64,
-    };
-
     let mut image = RgbImage::new(width, height);
-
-    let origin = Point3::new(9.2, 0.2, 7.0);
-    let dest = Point3::new(10.0, 0.2, -1.0);
-    let focus_dist = (dest - origin).len();
-    let camera = CameraBuilder::new()
-        .with_view(origin, dest, 15.0)
-        .with_vup(Vec3(0.0, 1.0, 0.0))
-        .with_aspect_ratio(aspect_ratio)
-        .with_dof(0.2, focus_dist)
-        .build();
-
+    let camera = Camera::from_config(&camera);
     let world = world_of_example_1(calc_depth);
 
     for j in (0..height).rev() {
