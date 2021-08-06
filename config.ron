@@ -1,9 +1,9 @@
 (
     // 每個像素點的采樣次數，推薦：5-100
-    sample_count: 15,
+    sample_count: 30,
 
     // 光線散射計算的遞歸深度，推薦：10-100
-    calc_depth: 30,
+    calc_depth: 50,
 
     // 圖像尺寸（寬度，高度）
     size: (1920, 1080),
@@ -29,7 +29,7 @@
         aspect_ratio: None,
 
         // 光圈
-        aperture: 0.2,
+        aperture: 0.5,
 
         // 焦距，預設為相機方位與目標點的距離
         // 若填入 Some(1.0), 則焦距為 1.0
