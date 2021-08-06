@@ -1,12 +1,20 @@
-use crate::{object::Hittable, ray::Ray, vec3::Color};
+use crate::{
+    object::Hittable,
+    ray::Ray,
+    vec3::Color,
+};
 
 pub struct World {
+    calc_depth: usize,
     hittables: Vec<Box<dyn Hittable>>,
 }
 
 impl World {
-    pub fn new() -> Self {
-        World { hittables: vec![] }
+    pub fn new(calc_depth: usize) -> Self {
+        World {
+            calc_depth,
+            hittables: vec![],
+        }
     }
 
     pub fn add<H: Hittable + 'static>(mut self, hittable: H) -> Self {
@@ -15,7 +23,7 @@ impl World {
     }
 
     pub fn get_color(&self, ray: &Ray) -> Color {
-        self._get_color(ray, 50)
+        self._get_color(ray, self.calc_depth)
     }
 
     fn _get_color(&self, ray: &Ray, depth: usize) -> Color {

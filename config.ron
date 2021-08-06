@@ -1,0 +1,7 @@
+(
+    aspect_ratio: None,
+    size: (1920, 1080),
+    sample_count: 15,
+    save_path: "./images/test.jpg",
+    calc_depth: 30,
+)
