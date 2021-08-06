@@ -17,7 +17,7 @@ pub struct CameraConfig {
     pub origin: (f64, f64, f64),
     pub dest: (f64, f64, f64),
     pub vfov: f64,
-    pub vup: (f64, f64, f64),
+    pub vup: Option<(f64, f64, f64)>,
     pub aspect_ratio: Option<(f64, f64)>,
     pub aperture: f64,
     pub focus_dist: Option<f64>,
