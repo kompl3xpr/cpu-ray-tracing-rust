@@ -55,7 +55,7 @@ impl Camera {
         let origin = Point3::from_tuple(cfg.origin);
         let dest = Point3::from_tuple(cfg.dest);
         let vup = Vec3::from_tuple(cfg.vup);
-        let aspect_ratio = cfg.aspect_ratio.0 / cfg.aspect_ratio.1;
+        let aspect_ratio = cfg.aspect_ratio.unwrap().0 / cfg.aspect_ratio.unwrap().1;
         let focus_dist = match cfg.focus_dist {
             Some(d) => d,
             None => (dest - origin).len(),

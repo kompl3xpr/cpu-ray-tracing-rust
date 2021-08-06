@@ -18,7 +18,7 @@ pub struct CameraConfig {
     pub dest: (f64, f64, f64),
     pub vfov: f64,
     pub vup: (f64, f64, f64),
-    pub aspect_ratio: (f64, f64),
+    pub aspect_ratio: Option<(f64, f64)>,
     pub aperture: f64,
     pub focus_dist: Option<f64>,
 }
@@ -26,6 +26,10 @@ pub struct CameraConfig {
 impl Config {
     pub fn new(path: impl AsRef<Path>) -> Result<Self, ron::Error> {
         let reader = BufReader::new(File::open(path)?);
-        ron::de::from_reader(reader)
+        let mut res: Self = ron::de::from_reader(reader)?;
+        if res.camera.aspect_ratio.is_none() {
+            res.camera.aspect_ratio = Some((res.size.0 as f64, res.size.1 as f64));
+        }
+        Ok(res)
     }
 }
